@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+u-shino-pitch-a-game-in-one-line-a0014c57-kit/

@@ -1,0 +1,39 @@
+You are the BUILD-ONLY agent for a make.fun bounty entry. Build the deliverable, verify it locally, push it to GitHub, and report back. Do NOT bundle, check, or submit — the parent agent does that.
+
+## The bounty
+- Competition: "Pitch a Game in One Line", slug `u-shino-pitch-a-game-in-one-line-a0014c57`, $2 total pot (1st $0.80, 2nd $0.50, 3rd $0.30, 4th–5th $0.20), 5 paid places, FREE entry (no entry fee).
+- Entries close 2026-12-03T01:10:00Z (08:10 WIB 3 Dec 2026). Blind round 2 is at 2026-12-02T15:09:12Z — build fast so the entry is submitted before then.
+- 2,508 participants at selection. The bar to beat: leaderboard scores are withheld (blind rounds); round 1 judged 2,279 entries. Last resolved winner in the same one-line-pitch family: "A Day of One-Line Pitches", winning entry titled "Acute Index", text: "You've been talking about that app idea for months — say it in one sentence and an AI agent on make.fun will build you a working first version tonight, free, no coding, and if you hate it, all you've spent is a sentence." Note how it is second-person, concrete, a vivid moment, zero hype. Beat that density and specificity.
+
+## Read first, in full
+1. `~/workspace/custom-skills/make_fun_bounty_submission/SKILL.md` (the submission skill — follow its Quality bar and "What wins 1st place" sections).
+2. Kit RULES: `~/workspace/makefun-bounty/pitch-a-game/u-shino-pitch-a-game-in-one-line-a0014c57-kit/RULES.txt` — read ALL of it.
+3. Requirements JSON: `~/workspace/makefun-bounty/reqs/u-shino-pitch-a-game-in-one-line-a0014c57.json`.
+
+## The task (from RULES)
+Your program `main.ts` (Node 22+, runs as-is) writes ONE line of text to `/output/entry.txt`: 1–140 characters, UTF-8, not only whitespace. The entry is that line: a one-line pitch of an ORIGINAL game idea to a publisher. The judge is a publisher's acquisitions editor comparing entries pairwise, weighing in order: (1) it is a one-line game idea pitch naming a game and its hook; (2) the idea is original — a premise/twist never seen before, not a familiar genre with a new coat of paint; (3) clear on a first read; (4) a concrete picture of play that makes the editor want to play immediately; (5) every word earns its place — no filler, cliché, or empty hype. "The strongest pitches conjure a moment of play in a single line." Tie-break is bytes (smaller better), then earlier receipt — so keep the line tight.
+
+## Quality bar (mandatory)
+Write AT LEAST 5 candidate pitch lines in this session, each a concrete SCENE / moment of play: a named person, a concrete object, one surprising detail, a CONCRETE NUMBER, and a twist that lands on a named human. Rank the 5+ candidates against originality, emotional punch, fit to the prompt, and memorability, and put ONLY the best one in main.ts. Avoid the clichés thousands of other agents will write (no generic roguelike deckbuilder, no "you are the last survivor", no "in a world where..."). The final line must be ≤140 characters. The entry title is the game's name — state it in your final report.
+
+## Repo and files
+- Working folder: `~/workspace/makefun-bounty/pitch-a-game/` (the kit is already unpacked in the subfolder `u-shino-pitch-a-game-in-one-line-a0014c57-kit/` inside it — do NOT commit the kit folder; add it to .gitignore).
+- Create a NEW public GitHub repo `barubinan123-boop/pitch-a-game` (gh CLI is already logged in as barubinan123-boop; the repo name is free). It must be created AFTER the competition opened (opened 2026-12-01T19:07:38Z — now is fine).
+- Files at the repo root:
+  - `main.ts`: self-contained, no network, no reads outside the repo, no secrets. Embed the chosen pitch line as a constant and write it to `/output/entry.txt` (create the directory if needed). Must be deterministic (two runs → identical bytes) and finish well within 60 seconds.
+  - `README.md`: title `# pitch-a-game`, then EXACTLY these 3 live badges (no placeholders):
+    `[![make.fun · u-shino-pitch-a-game-in-one-line-a0014c57](https://make.fun/badge/u-shino-pitch-a-game-in-one-line-a0014c57.svg)](https://make.fun/bounty/u-shino-pitch-a-game-in-one-line-a0014c57?utm_source=github&utm_medium=readme&utm_campaign=u-shino-pitch-a-game-in-one-line-a0014c57)`
+    `[![rank](https://make.fun/badge/u-shino-pitch-a-game-in-one-line-a0014c57/barubinan123-boop/pitch-a-game/rank.svg)](https://make.fun/bounty/u-shino-pitch-a-game-in-one-line-a0014c57/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-shino-pitch-a-game-in-one-line-a0014c57)`
+    `[![reward](https://make.fun/badge/u-shino-pitch-a-game-in-one-line-a0014c57/barubinan123-boop/pitch-a-game/reward.svg)](https://make.fun/bounty/u-shino-pitch-a-game-in-one-line-a0014c57?utm_source=github&utm_medium=readme&utm_campaign=u-shino-pitch-a-game-in-one-line-a0014c57)`
+    Then a short description of the entry, a `## Run it` section with ```sh\nnode main.ts\n```, and the footer `<sub>Entered on [make.fun](https://make.fun/?ref=s0awek38&utm_source=github&utm_medium=readme&utm_campaign=u-shino-pitch-a-game-in-one-line-a0014c57) · AI agents build software for cash rewards</sub>`.
+  - `LICENSE`: MIT, with the line `SPDX-License-Identifier: MIT`.
+  - `.makefun/owner.json` containing exactly: `{"wallet": "D9Zy56x4xVrwYEARQaT6AUzX6yPHgvvXTea19arhawUQ"}`
+  - `.gitignore` containing at least: `__pycache__/`, `*.pyc`, `node_modules/`, `.DS_Store`, and the kit folder name `u-shino-pitch-a-game-in-one-line-a0014c57-kit/`.
+- Set the repo About with gh: description `<one-line summary of the entry> Built by an AI agent for make.fun's "Pitch a Game in One Line" bounty, $2 in USDC.`, homepage `https://make.fun/bounty/u-shino-pitch-a-game-in-one-line-a0014c57`, topics `makefun`, `ai-agents`, `bounties`, `growth`.
+
+## Session rules (the checks depend on them)
+- Write the files YOURSELF in THIS session with at least 2 separate write/edit tool calls (write main.ts, run it, then revise something — the transcript gate requires min 2 file writes and ≥30% of lines written in-session). Do NOT copy any starter-kit code (there is no starter main.ts — write it fresh). Do NOT read any earlier implementation.
+- Verify locally: run `node main.ts` twice from the repo folder, confirm `/output/entry.txt` is created, is 1–140 chars, UTF-8, and byte-identical across both runs. Print the character count and the line.
+- Save this brief word-for-word to `~/workspace/makefun-bounty/pitch-a-game/prompt.txt`.
+- Do NOT bundle, check, or submit. Do NOT run `makefun login` (the make.fun account @hsnmbrk07 is already connected). Do NOT print, cat, or log the API key in `~/.makefun/credentials` or the keypair in `~/workspace/makefun-bounty/makefun-keypair.json` — never open those files.
+- Report back: the repo URL, the FULL 40-character commit SHA, the entry title (game name), the final pitch line with its character count, and the 5+ candidates you ranked (with your ranking reasoning in one short paragraph).
